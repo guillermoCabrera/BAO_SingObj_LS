@@ -1,0 +1,15 @@
+model CORTmodelLogFunction.mod;
+data CORTDDM_PTV_68.dat;
+data CORTDDM_Rectum.dat;
+data CORTDDM_Bladder.dat;
+data CORTextraLogFunction.dat;
+solve;
+display x > CORTcurrentSol.txt;
+display ((1/R1)*(sum {i in 1..R1} (sum {j in 1..bmlt} x[j]*D_PTV_68[i,j])^a[1]))^(1/a[1]) > CORTgEUD_PTV_68.txt;
+ display {i in 1 .. R1} (sum {j in 1..bmlt} x[j]*D_PTV_68[i,j]) > CORTDVH_PTV_68.txt;
+display ((1/R1)*(sum {i in 1..R1} (sum {j in 1..bmlt} x[j]*D_PTV_68[i,j])^a[4]))^(1/a[4]) > CORTgEUD_PTV_68_UB.txt;
+display ((1/R2)*(sum {i in 1..R2} (sum {j in 1..bmlt} x[j]*D_Rectum[i,j])^a[2]))^(1/a[2]) > CORTgEUD_Rectum.txt;
+ display {i in 1 .. R2} (sum {j in 1..bmlt} x[j]*D_Rectum[i,j]) > CORTDVH_Rectum.txt;
+display ((1/R3)*(sum {i in 1..R3} (sum {j in 1..bmlt} x[j]*D_Bladder[i,j])^a[3]))^(1/a[3]) > CORTgEUD_Bladder.txt;
+ display {i in 1 .. R3} (sum {j in 1..bmlt} x[j]*D_Bladder[i,j]) > CORTDVH_Bladder.txt;
+display Total_Cost > CORTtotalCost.txt;

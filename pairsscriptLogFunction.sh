@@ -1,0 +1,14 @@
+model pairsmodelLogFunction.mod;
+data pairsDDM_PTVHD.dat;
+data pairsDDM_RECTUM.dat;
+data pairsDDM_BLADDER.dat;
+data pairsextraLogFunction.dat;
+solve;
+display x > pairscurrentSol.txt;
+display ((1/R1)*(sum {i in 1..R1} (sum {j in 1..bmlt} x[j]*ddmPTVHD[i,j])^a[1]))^(1/a[1]) > pairsgEUD_PTVHD.txt;
+ display {i in 1 .. R1} (sum {j in 1..bmlt} x[j]*ddmPTVHD[i,j]) > pairsDVH_PTVHD.txt;
+display ((1/R1)*(sum {i in 1..R1} (sum {j in 1..bmlt} x[j]*ddmPTVHD[i,j])^a[4]))^(1/a[4]) > pairsgEUD_PTVHD_UB.txt;
+display ((1/R2)*(sum {i in 1..R2} (sum {j in 1..bmlt} x[j]*ddmRECTUM[i,j])^a[2]))^(1/a[2]) > pairsgEUD_RECTUM.txt;
+ display {i in 1 .. R2} (sum {j in 1..bmlt} x[j]*ddmRECTUM[i,j]) > pairsDVH_RECTUM.txt;
+display ((1/R3)*(sum {i in 1..R3} (sum {j in 1..bmlt} x[j]*ddmBLADDER[i,j])^a[3]))^(1/a[3]) > pairsgEUD_BLADDER.txt;
+ display {i in 1 .. R3} (sum {j in 1..bmlt} x[j]*ddmBLADDER[i,j]) > pairsDVH_BLADDER.txt;

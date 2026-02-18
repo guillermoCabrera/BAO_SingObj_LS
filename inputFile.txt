@@ -1,0 +1,121 @@
+%This File contains the input parameters for the BAO_SingObj_LS algorithm
+%Comments MUST start with '%\t' otherwise the line will be read by the program as an input parameter
+%Empty lines are NOT allowed. Parameters must be separated by a '\t' character
+%
+%First of all, IMRT or IMPT
+IMRT
+%The number of Organs and Angles is read
+3	5
+%
+%Names of Organs, Index (an autoIncr integer number), weight (if needed, default 0), VoxelEnd(default 0), totalDose, penaltyOverdose (Humberto's quadratic function), penaltyUnderdose (Humberto's quadratic function), DoseUB, DoseLB, desiredDose (EUD0 in Logistic Function or T in Humberto's Quadratic function), a, v (for Wu et al. formula), totalVoxels, isTarget (boolean). For CERR example, we use PTVHD, Rectum and Bladder. For TRT001 we use LECHOPROST, RECTO and VEJIGA. 
+PTVHD	0	0.40	0	0	0	0	85	70	68	-2	12	0	true
+Rectum	1	0.30	0	0	0	0	25	0	25	6	8	0	false
+Bladder	2	0.20	0	0	0	0	30	0	30	2	5	0	false
+%
+%PathFile, the path to the case data files 
+../CERR_Prostate/
+%../CORT/
+%../CERR_Prostate_Robust/Dataset_Base/
+%../CERR_Prostate_Robust/Dataset_Base+5/
+%../TRT001/
+%
+%AMPLPath, the path to the AMPL file 
+%/media/guillermo/1e3bcc4d-dbab-4e95-8899-1753d3ab09b8/Dropbox/AMPL/ampl_linux-intel64/
+/home/guillermo/opt/ampl/ampl_linux-intel64/
+%/home/guillermo/opt/ampl.linux-intel64/
+%/opt/ampl/ampl.linux-intel64/
+%
+%objectiveFuntion: "LogFunction", "ConvexLogFunction", "UnconstrainedWeightedSum", "ULogFunction", "WeightedSum", "VariableWeights", "AdaptiveWeightedSum", "LexicoRectum", "LexicoBladder", "gEUDConstrained_Rectum", "gEUDConstrained_Bladder", "UnconstQuadError", "gEUDConstQuadError" (maicholl)
+LogFunction
+%Selection Criterion: 1 = 'all-neighbours' LS, 2 = nextDescent
+1
+%
+%Neighbourhood Movement: 1 = +/- stepsize, 2 = random, 3 = PairBased (based on the performance of pairs of beam angles) 
+1
+%
+%Step size
+5
+%
+%iterations, number of se55quential LS. Default is 1. In case no enough computational resources are available, 'iterations' can be bigger so local optima would be generated sequentially. This would take longer though. 
+1
+%
+%Solver
+snopt	AMPL
+%
+%Paralell neighbour generation. ONLY FOR NESI. Default value is false. It speeds up the optimisation process but it needs more cores and more available memory. In case Next Descent Algorithms are used, this parameter MUST be set 'false'
+false
+%
+%Vx Index per organ. First column corresponds to organ index. Only one row per organ (usually only for target regions)
+0	95	100	113
+%
+%Dx Index per organ. First column corresponds to organ index. Only one row per organ (usually only for OAR regions)
+1	50	30	5
+2	50	30	5
+%
+%MaxIntensity para los modelos que lo requieran. "0" implica que no hay intensidad maxima (libre)
+0
+%Initial BAC Felipe Melo.
+%0	120	240
+%60	180	300
+%30	150	270
+%90	210	330
+%0	90	270
+%90	270	180
+%15	135	255
+%45	165	285
+%135	180	225
+%20	110	200
+%Initial BAC. It must be a list of BACs, equal to the number of initial BACs times the number of iterations. If random BACs are desired write "none"
+%none
+%5	85	115
+5	85	115	250	335
+%0	70	140	210	280
+%5	75	145	215	285
+%10	80	150	220	290
+%15	85	155	225	295
+%20	90	160	230	300
+%25	95	165	235	305
+%30	100	170	240	310
+%35	105	175	245	315
+%40	110	180	250	320
+%45	115	185	255	325
+%50	120	190	260	330
+%55	125	195	265	335
+%60	130	200	270	340
+%65	135	205	275	345
+%55	95	205	250	305
+%50	135	175	240	335
+%60	80	200	255	335
+%40	115	190	230	355
+%35	135	165	250	305
+%70	120	150	240	350
+%70	100	155	290	310
+%60	100	150	220	335
+%20	140	190	240	305
+%60	80	185	250	330
+%25	125	155	255	300
+%35	130	175	275	300
+%60	115	175	245	345
+%35	145	170	280	320
+%35	105	165	235	320
+%5	105	185	230	310
+%60	110	210	255	335
+%60	140	155	255	355
+%15	100	160	240	335
+%45	145	210	220	325
+%5	40	230	275	340
+%95	210	245	270	340
+%30	120	130	170	345
+%80	155	265	270	335
+%20	125	185	220	305
+%10	45	125	155	305
+%80	140	205	245	330
+%20	105	155	245	290
+%155	210	275	315	325
+%135	175	210	275	355
+%80	115	130	320	345
+%0	30	225	245	330
+%215	230	245	285	310
+%55	105	185	225	350
+%0	15	40	215	275
+%

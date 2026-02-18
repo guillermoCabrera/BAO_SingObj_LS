@@ -1,0 +1,15 @@
+model test2modelLogFunction.mod;
+data test2DDM_PTV_68.dat;
+data test2DDM_Rectum.dat;
+data test2DDM_Bladder.dat;
+data test2extraLogFunction.dat;
+solve;
+display x > test2currentSol.txt;
+display ((1/R1)*(sum {i in 1..R1} (sum {j in 1..bmlt} x[j]*D_PTV_68[i,j])^a[1]))^(1/a[1]) > test2gEUD_PTV_68.txt;
+ display {i in 1 .. R1} (sum {j in 1..bmlt} x[j]*D_PTV_68[i,j]) > test2DVH_PTV_68.txt;
+display ((1/R1)*(sum {i in 1..R1} (sum {j in 1..bmlt} x[j]*D_PTV_68[i,j])^a[4]))^(1/a[4]) > test2gEUD_PTV_68_UB.txt;
+display ((1/R2)*(sum {i in 1..R2} (sum {j in 1..bmlt} x[j]*D_Rectum[i,j])^a[2]))^(1/a[2]) > test2gEUD_Rectum.txt;
+ display {i in 1 .. R2} (sum {j in 1..bmlt} x[j]*D_Rectum[i,j]) > test2DVH_Rectum.txt;
+display ((1/R3)*(sum {i in 1..R3} (sum {j in 1..bmlt} x[j]*D_Bladder[i,j])^a[3]))^(1/a[3]) > test2gEUD_Bladder.txt;
+ display {i in 1 .. R3} (sum {j in 1..bmlt} x[j]*D_Bladder[i,j]) > test2DVH_Bladder.txt;
+display Total_Cost > test2totalCost.txt;

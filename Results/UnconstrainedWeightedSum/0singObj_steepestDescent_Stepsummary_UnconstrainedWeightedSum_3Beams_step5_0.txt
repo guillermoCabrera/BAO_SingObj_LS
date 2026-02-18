@@ -1,0 +1,5 @@
+############## ITER 0##############
+Total Obj. Func. Eval.      :	7
+Total Time (secs)           :	224
+Total Objective Function Evaluations (Cummulative):	7
+Total Time (cummulative):	224118

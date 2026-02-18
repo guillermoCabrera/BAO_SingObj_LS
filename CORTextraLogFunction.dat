@@ -1,0 +1,11 @@
+param a := 1 -2	2 6	3 2	4 6	;
+param R1 := 6782;
+param t := 68.0;
+param OAR_targetUB := 85.0;
+param R2 := 1623;
+param UB2 := 25.0;
+param R3 := 11511;
+param UB3 := 30.0;
+param bmlt := 1541;
+param v := 1 12	2 8	3 5	4 8	;
+param EUD0 := 1 68.0	2 25.0	3 30.0	;

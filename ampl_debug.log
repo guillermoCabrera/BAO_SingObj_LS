@@ -1,0 +1,1 @@
+ampl: option show_stats 1;ampl: solve ;

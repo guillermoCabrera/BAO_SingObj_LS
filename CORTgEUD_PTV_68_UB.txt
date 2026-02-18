@@ -1,0 +1,3 @@
+(1/R1*(sum{i in 1 .. R1} (sum{j in 1 .. bmlt} x[j]*D_PTV_68[i,j])^a[4]))^(1/a[
+  4]) = 85
+

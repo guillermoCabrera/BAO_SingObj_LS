@@ -1,0 +1,4 @@
+angle	count	firstLocal	lastLocal
+0	457	0	0
+120	523	120	120
+245	524	245	245
